@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossier de Personnage | CV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo" style="color: var(--gold); font-size: 1.2rem;">Système • <span style="color: white;">Voyageur</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html#profil">Retour à l'Accueil</a></li>
+            <li><a href="index.html#archives">Archives (Projets)</a></li>
+        </ul>
+    </header>
+
+    <section id="cv-page" style="padding-top: 8rem; min-height: 100vh; justify-content: flex-start;">
+        <div class="cv-header-wrapper" style="text-align: center; margin-bottom: 3rem; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+            <img src="cv-header-illustration.png" alt="Illustration Dossier" style="max-height: 150px; width: auto; opacity: 0.8;">
+            <div class="cv-header-text">
+                <h1 style="font-size: 3rem; text-shadow: 0 0 15px rgba(255,255,255,0.2);">Dossier de l'Alchimiste</h1>
+                <p style="color: var(--gold); font-family: 'Cinzel', serif; font-size: 1.2rem; margin-top: 10px;">Niveau Actuel : Développeur Junior</p>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <a href="nom-de-ton-fichier-cv.pdf" target="_blank" class="btn-gacha" style="font-size: 1.1rem; padding: 12px 30px;">
+                    ✦ Extraire les Données (Télécharger PDF) ✦
+                </a>
+            </div>
+        </div>
+
+        <div class="cv-grid">
+            <div class="glass-panel cv-sidebar" style="padding: 2rem; height: fit-content;">
+                <h3 style="color: var(--gold); border-bottom: 1px solid var(--panel-border); padding-bottom: 10px; margin-bottom: 20px;">Attributs</h3>
+                
+                <div style="margin-bottom: 20px;">
+                    <strong style="color: var(--element-cryo);">Langages :</strong>
+                    <p class="text-lore">JavaScript, C++, HTML/CSS, SQL</p>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <strong style="color: var(--element-electro);">Technologies :</strong>
+                    <p class="text-lore">Node.js, Express, React Native</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <strong style="color: var(--text-main);">Outils :</strong>
+                    <p class="text-lore">Git, GitHub, VS Code</p>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <strong style="color: var(--text-main);">Langues :</strong>
+                    <p class="text-lore">Français (Natif), Anglais (Technique)</p>
+                </div>
+            </div>
+
+            <div class="cv-main">
+                
+                <div class="glass-panel" style="padding: 2rem; margin-bottom: 2rem; border-left: 3px solid var(--gold);">
+                    <h3 style="color: var(--gold); margin-bottom: 20px; font-size: 1.5rem;">Historique des Quêtes (Expériences)</h3>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date">2023 - Présent</div>
+                        <h4 style="color: var(--text-main); font-size: 1.2rem;">Créateur de Koadanslefrigo</h4>
+                        <p style="color: var(--element-cryo); font-size: 0.9rem; margin-bottom: 10px;">Projet Personnel / Indépendant</p>
+                        <p class="text-lore">Développement complet d'une application mobile anti-gaspillage. Conception de l'architecture backend en Node.js et intégration de la logique métier.</p>
+                    </div>
+
+                    <div class="timeline-item" style="margin-top: 2rem;">
+                        <div class="timeline-date">Année - Année</div>
+                        <h4 style="color: var(--text-main); font-size: 1.2rem;">[Titre de ton stage ou ancien job]</h4>
+                        <p style="color: var(--element-cryo); font-size: 0.9rem; margin-bottom: 10px;">[Nom de l'entreprise]</p>
+                        <p class="text-lore">[Décris ici ce que tu as accompli, les problèmes que tu as résolus et les outils utilisés].</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel" style="padding: 2rem; border-left: 3px solid var(--element-electro);">
+                    <h3 style="color: var(--element-electro); margin-bottom: 20px; font-size: 1.5rem;">Entraînement Académique (Formation)</h3>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date">Année de diplôme</div>
+                        <h4 style="color: var(--text-main); font-size: 1.2rem;">[Nom de ton diplôme ou école]</h4>
+                        <p class="text-lore">Spécialisation en développement logiciel et architecture web. Projets de fin d'études axés sur le C++ et l'optimisation algorithmique.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        Système initialisé par [Ton Nom] © 2026<br>
+        <span style="font-size: 0.8rem; opacity: 0.5;">Inspiré par l'esthétique Hoyoverse</span>
+    </footer>
+</body>
+</html>

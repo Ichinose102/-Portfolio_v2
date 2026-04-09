@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Elysian Realm OS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="hi3-loading-screen">
+        <div class="elevator-shaft"></div>
+        <div class="elevator-doors">
+            <div class="elevator-door-glass left"></div>
+            <div class="elevator-door-glass right"></div>
+        </div>
+        <div class="elevator-frame">
+            <div class="elevator-wall left-wall"></div>
+            <div class="elevator-wall right-wall">
+                <div class="elevator-keypad">
+                    <div></div><div></div><div></div>
+                    <div></div><div></div><div></div>
+                </div>
+            </div>
+            <div class="elevator-top">
+                <div class="identifying-badge" id="identifying-badge">IDENTIFYING</div>
+            </div>
+            <div class="elevator-bottom">
+                <div class="loading-panel">
+                    <div class="loading-bar-fill" id="loading-bar"></div>
+                </div>
+                <div class="loading-status" id="loading-status-text">CONNECTING... <span id="loading-progress">0%</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="elysian-background">
+        <img src="bg.png" alt="Elysian Realm">
+    </div>
+    <div class="bridge-window-frame"></div> 
+    
+    <div id="screen-bridge" class="game-screen active">
+        
+        <div class="bridge-character">
+            <img src="Kiana.webp" alt="Mon Avatar" class="character-img">
+            <div class="character-shadow"></div>
+        </div>
+
+        <div class="hud-top">
+            <div class="player-info">
+                <div class="player-level">LV.88</div>
+                <div class="player-name">d'Almeida Sony</div>
+                <div class="exp-bar"><div class="exp-fill"></div></div>
+                <div class="bp-icon">bp</div>
+            </div>
+            <div class="resources-info">
+                <div class="res-item"><span class="res-icon">⚡</span> 168/168 <span class="res-plus">+</span></div>
+                <div class="res-item"><span class="res-icon" style="color: gold;">🪙</span> 5644724 <span class="res-plus">+</span></div>
+                <div class="res-item"><span class="res-icon" style="color: cyan;">💎</span> 12 <span class="res-plus">+</span></div>
+            </div>
+        </div>
+
+        <div class="hud-left">
+            <div class="left-btn" onclick="openMenu('menu-cv', 'MISSIONS / DOSSIER')">
+                <div class="left-btn-icon">📜</div>
+                <div class="left-btn-label">MISSIONS<br><small>(Mon CV)</small></div>
+            </div>
+            <div class="left-btn" onclick="openMenu('menu-contact', 'MAILBOX / TRANSMISSION')">
+                <div class="left-btn-icon">✉️</div>
+                <div class="left-btn-label">MAILBOX<br><small>(Contact)</small></div>
+            </div>
+        </div>
+
+        <div class="hud-right-cluster">
+            <div class="cluster-col">
+                <div class="floating-btn" onclick="openMenu('menu-skills', 'VALKYRIE / ATTRIBUTS')">
+                    <div class="float-icon">🌟</div>
+                    <div class="float-text">VALKYRIE</div>
+                </div>
+                <div class="floating-btn" onclick="openMenu('menu-exp', 'EQUIPMENT / ARSENAL')">
+                    <div class="float-badge" style="background: var(--accent-purple);">Enhancement</div>
+                    <div class="float-icon">⚙️</div>
+                    <div class="float-text">EQUIPMENT</div>
+                </div>
+            </div>
+            
+            <div class="cluster-col" style="margin-top: 40px;">
+                <div class="floating-btn btn-attack-special" onclick="openMenu('menu-projects', 'ATTACK / OPÉRATIONS')">
+                    <div class="float-badge">NEW!</div>
+                    <div class="float-icon-large">⚔️</div>
+                    <div class="float-text-large">ATTACK</div>
+                </div>
+                <div class="floating-btn" onclick="openMenu('menu-edu', 'SUPPLY / ARCHIVES')">
+                    <div class="float-icon">📦</div>
+                    <div class="float-text">SUPPLY</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hud-bottom">
+            <div class="chat-box">
+                <span class="chat-tag">Elysian Realm</span> Bienvenue dans le domaine, Capitaine.
+            </div>
+            
+            <audio id="bg-music" loop>
+                <source src="nightglow.mp3" type="audio/mpeg">
+            </audio>
+            
+            <div class="bottom-btns">
+                <div class="bottom-btn" id="music-btn" onclick="toggleMusic()">🔇 OFF</div>
+                <div class="volume-control">
+                    <span>🔉</span>
+                    <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.3">
+                </div>
+            </div>
+        </div>
+
+        <div class="smartphone-trigger" onclick="togglePhone()">
+            <div class="phone-time-mini">17:41</div>
+        </div>
+
+        <div id="smartphone-ui" class="phone-modal">
+            <div class="phone-header">
+                <div class="phone-top-bar">
+                    <span>17:41</span>
+                    <span>16°C ☁️ Hyperion</span>
+                    <span>📶 🔋</span>
+                </div>
+            </div>
+            <div class="phone-apps-grid">
+                <div class="phone-app" onclick="openMenu('menu-about', 'CAPTAIN / PROFIL'); togglePhone();">
+                    <div class="app-icon" style="background: #4caf50;">👤</div>
+                    <div class="app-label">Profil</div>
+                </div>
+                <div class="phone-app" onclick="window.open('https://github.com/Ichinose102')">
+                    <div class="app-icon" style="background: #2196f3;">🐙</div>
+                    <div class="app-label">GitHub</div>
+                </div>
+                <div class="phone-app" onclick="window.open('https://www.linkedin.com/in/sony-d-almeida/')">
+                    <div class="app-icon" style="background: #0077b5;">💼</div>
+                    <div class="app-label">LinkedIn</div>
+                </div>
+                <div class="phone-app" onclick="togglePhone()">
+                    <div class="app-icon" style="background: #f44336;">❌</div>
+                    <div class="app-label">Fermer</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-submenu" class="game-screen">
+        
+        <div class="submenu-top-bar">
+            <div class="back-btn-group" onclick="returnToBridge()">
+                <div class="back-btn-icon">
+                    <span class="arrow">↩</span>
+                    <span class="home-icon">🏠</span>
+                </div>
+                <div class="back-btn-text">RETURN</div>
+            </div>
+            <h1 class="submenu-title" id="dynamic-submenu-title">TITRE DU MENU</h1>
+            
+            <div class="resources-info submenu-res">
+                <div class="res-item"><span class="res-icon" style="color: gold;">🪙</span> 5644724</div>
+                <div class="res-item"><span class="res-icon" style="color: cyan;">💎</span> 12</div>
+            </div>
+        </div>
+
+        <div class="submenu-content-area">
+
+            <div id="menu-about" class="menu-section">
+                <div class="captain-profile">
+                    <div class="profile-header">
+                        <img src="kiana.webp" alt="Avatar Capitaine" class="profile-avatar">
+                        <div class="profile-titles">
+                            <h2>d'Almeida Sony</h2>
+                            <p class="hi3-cyan">Capitaine de l'Hyperion | Développeur / Vibe-coder Junior Fullstack</p>
+                        </div>
+                    </div>
+                    <div class="profile-bio">
+                        <p>Passionné par le développement logiciel et l'univers du jeux vidéo, la création d'interfaces interactives et les univers de science-fiction et de fantasy.</p>
+                        <p>Mon objectif est de pouvoir avoir les compétences pour en vivre et en faire mon métier</p>
+                        <p>Je suis toujours en quête d'apprendre de nouvelles technologies, essayer de relever des défis et de créer des projets innovants. Prêt pour le prochain déploiement !</p>
+                    </div>
+                    <div class="profile-stats-mini">
+                        <div class="stat-mini"><span>Niveau</span> 88</div>
+                        <div class="stat-mini"><span>Spécialité</span> Code & Design</div>
+                        <div class="stat-mini"><span>Armada</span> EPI STUDIO</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="menu-projects" class="menu-section">
+                <div class="stages-grid">
+                    <div class="stage-card">
+                        <div class="stage-img">📱</div>
+                        <div class="stage-info">
+                            <span class="stage-badge">STAGE 01</span>
+                            <h3>Koadanslefrigo</h3>
+                            <p class="hi3-cyan">Node.js • JS • Mobile</p>
+                            <p class="stage-desc">Application anti-gaspillage. Inventaire et recommandation.</p>
+                            <a href="https://github.com/Ichinose102/Koadanslefrigo" target="_blank" class="hi3-action-btn">DÉPLOYER (Code)</a>
+                        </div>
+                    </div>
+                    <div class="stage-card">
+                        <div class="stage-img" style="background: var(--hi3-blue-dark);">⚙️</div>
+                        <div class="stage-info">
+                            <span class="stage-badge">STAGE 02</span>
+                            <h3>Bot Discord C++</h3>
+                            <p class="hi3-cyan">C++ • API Discord</p>
+                            <p class="stage-desc">Gère les commandes et interactions communautaires.</p>
+                            <a href="#" target="_blank" class="hi3-action-btn">DÉPLOYER (Code)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="menu-skills" class="menu-section">
+                <div class="valk-stats-container">
+                    <div class="stat-block">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-details">
+                            <h3>JavaScript / Node.js</h3>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 70%;"></div></div>
+                            <p>Développement Back-end, API RESTful, asynchrone.</p>
+                        </div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-icon">🛡️</div>
+                        <div class="stat-details">
+                            <h3>C++ (Bas niveau)</h3>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+                            <p>POO, optimisation mémoire, algorithmique.</p>
+                        </div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-icon">💠</div>
+                        <div class="stat-details">
+                            <h3>Bases de données & Git</h3>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 35%;"></div></div>
+                            <p>SQL / NoSQL, versioning, architecture.</p>
+                        </div>
+                    <div class="stat-block">
+                        <div class="stat-icon">💠</div>
+                        <div class="stat-details">
+                            <h3>Gestion d'API</h3>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 35%;"></div></div>
+                            <p>Création et gestion d'API</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <div id="menu-exp" class="menu-section">
+                <div class="equip-grid">
+                    <div class="equip-card">
+                        <div class="equip-stars">⭐⭐⭐⭐⭐</div>
+                        <h3>Créateur de Koadanslefrigo</h3>
+                        <p class="equip-date">2026 - 2026</p>
+                        <p>Création d'une application mobile permetant la création de repas. Cette application utilise diverses API  </p>
+                    </div>
+                    <div class="equip-card">
+                        <div class="equip-stars">⭐⭐⭐⭐</div>
+                        <h3>Développeur bénévole EPI STUDIO</h3>
+                        <p class="equip-date">2024 - Maintenant</p>
+                        <p>Participation active au développement des projets numériques d’Epytigmata, assosition réunissant développeurs et graphistes avec pour objectif de devenir un studio de jeux vidéo indépendant.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="menu-edu" class="menu-section">
+                <div class="supply-card">
+                    <div class="supply-header">Lycée Grandmont</div>
+                    <h3>BTS CIEL-ER</h3>
+                    <p class="hi3-cyan">2025</p>
+                    <p>Formation polyvalente axée sur le cycle de vie des produits électroniques communicants : de la conception de cartes et prototypes à l'intégration et la maintenance.</p>
+                    <p>Compétences développées : Conception de cartes électroniques, programmation embarquée, gestion de projets techniques, travail en équipe multidisciplinaire.</p>
+                    <p>Compétences étendues au déploiement de réseaux informatiques, à la cybersécurité et à la gestion de projet technique.</p>
+                </div>
+            </div>
+
+            <div id="menu-cv" class="menu-section" style="text-align: center;">
+                <div class="mission-briefing">
+                    <h2>Rapport de Mission : Profil Complet</h2>
+                    <p>Toutes les données tactiques du capitaine sont compilées dans ce document sécurisé.</p>
+                    <a href="CV.pdf" target="_blank" class="hi3-action-btn massive-btn">📥 EXTRAIRE LES DONNÉES (PDF)</a>
+                </div>
+            </div>
+
+            <div id="menu-contact" class="menu-section">
+                <div class="transmission-box">
+                    <h3>Établir une transmission</h3>
+                    <form action="https://formspree.io/f/mqegojde" method="POST" class="hi3-form">
+                        <input type="text" name="nom" placeholder="ID Capitaine (Nom)" required>
+                        <input type="email" name="email" placeholder="Adresse de liaison (Email)" required>
+                        <textarea name="message" rows="5" placeholder="Contenu de la transmission..." required></textarea>
+                        <button type="submit" class="hi3-action-btn">ENVOYER</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Logique de chargement (Ascenseur)
+        document.addEventListener('DOMContentLoaded', () => {
+            const loadingScreen = document.getElementById('hi3-loading-screen');
+            const progressBar = document.getElementById('loading-bar');
+            const progressText = document.getElementById('loading-progress');
+            const badge = document.getElementById('identifying-badge');
+            const statusText = document.getElementById('loading-status-text');
+            
+            let progress = 0;
+            const loadingInterval = setInterval(() => {
+                progress += Math.floor(Math.random() * 15) + 5; 
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(loadingInterval);
+                    progressBar.style.width = '100%';
+                    progressText.textContent = '100%';
+                    
+                    badge.textContent = 'ACCESS GRANTED';
+                    badge.style.background = 'var(--hi3-blue-light)';
+                    badge.style.boxShadow = '0 0 20px var(--hi3-blue-light)';
+                    
+                    statusText.innerHTML = 'CAPTAIN ON BRIDGE';
+                    statusText.style.color = '#ffd700';
+                    
+                    setTimeout(() => {
+                        loadingScreen.classList.add('door-open');
+                        setTimeout(() => {
+                            loadingScreen.style.opacity = '0';
+                            setTimeout(() => loadingScreen.style.display = 'none', 800);
+                        }, 800);
+                    }, 800);
+                } else {
+                    progressBar.style.width = progress + '%';
+                    progressText.textContent = progress + '%';
+                }
+            }, 120);
+        });
+
+        // ====================== GESTION DES ÉCRANS ======================
+        const screenBridge = document.getElementById('screen-bridge');
+        const screenSubmenu = document.getElementById('screen-submenu');
+        const submenuTitle = document.getElementById('dynamic-submenu-title');
+        const allMenuSections = document.querySelectorAll('.menu-section');
+
+        function openMenu(menuId, title) {
+            submenuTitle.textContent = title;
+            allMenuSections.forEach(section => section.classList.remove('active'));
+            document.getElementById(menuId).classList.add('active');
+
+            screenBridge.classList.remove('active');
+            screenBridge.classList.add('hidden-left');
+            screenSubmenu.classList.add('active');
+        }
+
+        function returnToBridge() {
+            screenSubmenu.classList.remove('active');
+            screenBridge.classList.remove('hidden-left');
+            screenBridge.classList.add('active');
+        }
+
+        // ====================== TÉLÉPHONE (PHONE MODAL) ======================
+        function togglePhone() {
+            const phoneUI = document.getElementById('smartphone-ui');
+            phoneUI.classList.toggle('open');
+        }
+
+        // ====================== LECTEUR DE MUSIQUE ET VOLUME ======================
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        const volumeSlider = document.getElementById('volume-slider');
+
+        bgMusic.volume = 0.2; // Volume initial
+
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicBtn.innerHTML = '🔊 ON';
+                musicBtn.style.background = 'var(--hi3-blue-dark)';
+                musicBtn.style.color = '#fff';
+            } else {
+                bgMusic.pause();
+                musicBtn.innerHTML = '🔇 OFF';
+                musicBtn.style.background = 'rgba(40, 10, 20, 0.8)';
+            }
+        }
+
+        volumeSlider.addEventListener('input', (e) => {
+            bgMusic.volume = e.target.value;
+        });
+
+        // ====================== EFFET DE PARALLAXE ======================
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 30;
+            const y = (e.clientY / window.innerHeight - 0.5) * 15;
+
+            const character = document.querySelector('.bridge-character');
+            if(character) {
+                character.style.transform = `translate(${x}px, ${y}px)`;
+            }
+
+            const bridgeFrame = document.querySelector('.bridge-window-frame');
+            if(bridgeFrame) {
+                bridgeFrame.style.transform = `translate(${x/4}px, ${y/4}px)`;
+            }
+        });
+    </script>
+</body>
+</html>

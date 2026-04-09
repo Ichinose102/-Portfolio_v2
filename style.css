@@ -1,0 +1,332 @@
+/* ==========================================================================
+   HONKAI IMPACT 3RD - ELYSIAN REALM UI CSS
+   ========================================================================== */
+
+:root {
+    /* Thème Elysian Realm (Rose/Violet/Magenta) */
+    --hi3-blue-primary: #ff85a2; 
+    --hi3-blue-dark: #b54a6b;    
+    --hi3-blue-light: #ffb8c6;   
+    --hi3-blue-glass: rgba(255, 133, 162, 0.4); 
+    
+    --accent-cyan: #d28cff;      
+    --accent-purple: #915cff;    
+    --accent-gold: #ffc800;      
+    --accent-red: #ff4b4b;
+    --phone-green: #7fd834;      /* Vert du téléphone Honkai */
+    
+    --text-main: #ffffff;
+    --text-muted: #f0d8e0;       
+    
+    --font-ui: 'Noto Sans SC', 'Segoe UI', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+
+body {
+    font-family: var(--font-ui);
+    background: #0d050a; 
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ====================== ECRAN DE CHARGEMENT ==================== */
+#hi3-loading-screen {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 99999; background: #0a0a12; overflow: hidden;
+    transition: opacity 0.8s ease; font-family: 'Consolas', monospace;
+}
+.elevator-shaft {
+    position: absolute; top: -50%; left: 15%; width: 70%; height: 200%; background-color: #111520;
+    background-image: linear-gradient(0deg, transparent 24%, rgba(255, 0, 128, 0.15) 25%, rgba(255, 0, 128, 0.15) 26%, transparent 27%, transparent 74%, rgba(0, 168, 232, 0.15) 75%, rgba(0, 168, 232, 0.15) 76%, transparent 77%, transparent);
+    background-size: 80px 80px; animation: shaftScroll 1.5s linear infinite; box-shadow: inset 0 0 50px 20px #000;
+}
+@keyframes shaftScroll { from { background-position: 0 0; } to { background-position: 0 80px; } }
+
+.elevator-doors { position: absolute; top: 0; left: 15%; width: 70%; height: 100%; display: flex; z-index: 2; }
+.elevator-door-glass {
+    flex: 1; height: 100%; background: rgba(15, 20, 35, 0.6); backdrop-filter: blur(4px);
+    border: 2px solid rgba(255, 133, 162, 0.3); transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+}
+.elevator-door-glass.left { border-right: 4px solid #0a0a12; }
+.elevator-door-glass.right { border-left: 4px solid #0a0a12; }
+
+.elevator-frame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.elevator-wall { position: absolute; top: 0; height: 100%; width: 15%; background: #eef1f5; box-shadow: inset 0 0 30px rgba(0,0,0,0.8); border: 2px solid #333; }
+.elevator-wall.left-wall { left: 0; border-right: 8px solid #222; }
+.elevator-wall.right-wall { right: 0; border-left: 8px solid #222; }
+.elevator-keypad { position: absolute; top: 45%; left: 25%; width: 50%; height: 90px; background: var(--hi3-blue-primary); border-radius: 5px; box-shadow: 0 0 15px var(--hi3-blue-primary), inset 0 0 5px rgba(0,0,0,0.5); display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 6px; }
+.elevator-keypad div { background: rgba(0,0,0,0.3); border-radius: 2px; }
+.elevator-top { position: absolute; top: 0; left: 15%; width: 70%; height: 90px; background: #eef1f5; border-bottom: 8px solid #222; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 15px; }
+.identifying-badge { background: #ffaa00; color: #000; font-weight: 900; padding: 6px 40px; font-size: 1.3rem; letter-spacing: 3px; border: 3px solid #222; border-radius: 20px 20px 0 0; box-shadow: 0 0 20px rgba(255, 170, 0, 0.6); }
+.elevator-bottom { position: absolute; bottom: 10%; left: 15%; width: 70%; display: flex; flex-direction: column; align-items: center; }
+.loading-panel { width: 60%; height: 45px; background: #2a1a24; border: 3px solid var(--hi3-blue-dark); border-radius: 8px; position: relative; overflow: hidden; }
+.loading-bar-fill { height: 100%; width: 0%; background: var(--hi3-blue-primary); transition: width 0.1s linear; position: relative; }
+.loading-status { margin-top: 15px; color: #fff; font-size: 1.1rem; font-weight: bold; letter-spacing: 2px; text-shadow: 0 0 8px var(--hi3-blue-primary); }
+
+#hi3-loading-screen.door-open .elevator-door-glass.left { transform: translateX(-100%); }
+#hi3-loading-screen.door-open .elevator-door-glass.right { transform: translateX(100%); }
+
+/* ====================== FOND ELYSIAN REALM ==================== */
+.elysian-background { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -5; overflow: hidden; }
+.elysian-background img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+
+.bridge-window-frame {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -4;
+    background: linear-gradient(135deg, rgba(30,10,20,0.9) 0%, rgba(30,10,20,0.9) 15%, transparent 15.5%), 
+                linear-gradient(-135deg, rgba(30,10,20,0.9) 0%, rgba(30,10,20,0.9) 15%, transparent 15.5%), 
+                linear-gradient(45deg, rgba(30,10,20,0.9) 0%, rgba(30,10,20,0.9) 5%, transparent 5.5%), 
+                linear-gradient(-45deg, rgba(30,10,20,0.9) 0%, rgba(30,10,20,0.9) 5%, transparent 5.5%);
+    border-top: 10px solid #221118; border-bottom: 20px solid #1a0812; pointer-events: none; box-shadow: inset 0 0 100px rgba(0,0,0,0.7);
+}
+
+/* ====================== GESTION DES ÉCRANS ==================== */
+.game-screen {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+    opacity: 0; pointer-events: none;
+}
+.game-screen.active { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); z-index: 10; }
+
+#screen-bridge { transform: translateX(0) scale(1); z-index: 5; }
+#screen-bridge.hidden-left { transform: translateX(-100px) scale(0.95); opacity: 0; pointer-events: none; }
+
+#screen-submenu { 
+    transform: translateX(100px); z-index: 15;
+    background: rgba(30, 10, 20, 0.85);
+    backdrop-filter: blur(15px); 
+}
+#screen-submenu.active { transform: translateX(0); }
+
+/* ====================== ÉCRAN 1 : PONT DE L'HYPERION ==================== */
+/* Personnage */
+.bridge-character { position: absolute; bottom: 5%; left: 30%; width: 400px; height: 80vh; display: flex; justify-content: center; align-items: flex-end; z-index: 1; }
+.character-img { 
+    height: 100%; width: auto; object-fit: contain; z-index: 2; 
+    filter: drop-shadow(0 0 15px rgba(255, 133, 162, 0.4)); 
+    animation: valkyrieFloat 4s ease-in-out infinite; 
+}
+.character-shadow { 
+    position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); 
+    width: 250px; height: 40px; 
+    background: radial-gradient(ellipse at center, rgba(255, 133, 162, 0.4) 0%, transparent 70%); 
+    border-radius: 50%; z-index: 1; 
+    animation: shadowPulse 4s ease-in-out infinite;
+}
+@keyframes valkyrieFloat { 
+    0%, 100% { transform: translateY(0) scale(1); } 
+    50% { transform: translateY(-15px) scale(1.02); } 
+}
+@keyframes shadowPulse {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+    50% { transform: translateX(-50%) scale(0.8); opacity: 0.4; }
+}
+
+/* HUD TOP */
+.hud-top { position: absolute; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; z-index: 10; }
+.player-info { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.5); padding: 5px 20px 5px 5px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px); }
+.player-level { font-size: 1.2rem; font-weight: 900; font-style: italic; background: linear-gradient(135deg, var(--hi3-blue-primary), var(--accent-cyan)); -webkit-background-clip: text; color: transparent; padding: 0 10px; }
+.player-name { font-weight: 700; font-size: 1.1rem; }
+.exp-bar { width: 150px; height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; margin: 0 10px; }
+.exp-fill { width: 80%; height: 100%; background: var(--hi3-blue-light); box-shadow: 0 0 8px var(--hi3-blue-light); }
+.bp-icon { width: 35px; height: 35px; background: linear-gradient(135deg, var(--accent-purple), var(--hi3-blue-primary)); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; border: 2px solid white; }
+.resources-info { display: flex; gap: 15px; }
+.res-item { background: rgba(0,0,0,0.5); border-radius: 20px; padding: 5px 15px; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px); font-weight: bold; }
+.res-plus { background: var(--hi3-blue-primary); width: 20px; height: 20px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+
+/* HUD LEFT */
+.hud-left { position: absolute; top: 150px; left: 20px; display: flex; flex-direction: column; gap: 20px; z-index: 10; }
+.left-btn { display: flex; align-items: center; gap: 15px; cursor: pointer; position: relative; transition: 0.2s; }
+.left-btn:hover { transform: translateX(10px); }
+.left-btn-icon { width: 50px; height: 50px; background: rgba(0,0,0,0.5); border: 2px solid var(--hi3-blue-light); border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; box-shadow: inset 0 0 10px rgba(255, 133, 162, 0.3); transform: rotate(45deg); }
+.left-btn-icon > * { transform: rotate(-45deg); }
+.left-btn-label { background: linear-gradient(90deg, rgba(0,0,0,0.6), transparent); padding: 5px 15px; border-radius: 4px; font-weight: bold; font-size: 0.9rem; letter-spacing: 1px; color: #fff; }
+.left-btn-label small { color: var(--hi3-blue-light); font-weight: normal; }
+
+/* NOUVEAU HUD DROITE (DISPOSITION JEU) */
+.hud-right-cluster {
+    position: absolute; top: 50%; right: 5%; transform: translateY(-50%);
+    display: flex; gap: 30px; z-index: 10;
+}
+.cluster-col { display: flex; flex-direction: column; gap: 40px; align-items: center; }
+
+.floating-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative;
+}
+.floating-btn:hover { transform: scale(1.15); }
+.float-icon {
+    width: 80px; height: 80px; font-size: 2.5rem;
+    background: radial-gradient(circle, rgba(255, 133, 162, 0.3) 0%, rgba(0,0,0,0.6) 80%);
+    border: 2px solid var(--hi3-blue-light); border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 0 15px var(--hi3-blue-glass), inset 0 0 15px var(--hi3-blue-glass);
+    backdrop-filter: blur(4px); margin-bottom: 8px;
+}
+.float-text {
+    font-size: 1.1rem; font-weight: 900; font-style: italic; color: #fff;
+    text-shadow: 0 0 8px var(--hi3-blue-primary), 2px 2px 2px #000; letter-spacing: 1px;
+}
+.float-badge {
+    position: absolute; top: -10px; right: -15px;
+    background: var(--accent-red); color: #fff; font-size: 0.7rem; font-weight: bold;
+    padding: 3px 10px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.5); z-index: 2;
+}
+
+/* Bouton ATTACK (Plus gros) */
+.btn-attack-special .float-icon-large {
+    width: 120px; height: 120px; font-size: 4rem;
+    background: radial-gradient(circle, rgba(210, 140, 255, 0.4) 0%, rgba(0,0,0,0.7) 80%);
+    border: 3px solid var(--accent-cyan); border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 0 25px rgba(210, 140, 255, 0.5), inset 0 0 20px rgba(210, 140, 255, 0.5);
+    backdrop-filter: blur(5px); margin-bottom: 10px;
+}
+.btn-attack-special .float-text-large {
+    font-size: 1.5rem; font-weight: 900; font-style: italic; color: #fff;
+    text-shadow: 0 0 10px var(--accent-cyan), 2px 2px 4px #000; letter-spacing: 2px;
+}
+
+
+/* HUD BOTTOM & MUSIQUE */
+.hud-bottom { position: absolute; bottom: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: flex-end; z-index: 10; }
+.chat-box { background: rgba(0,0,0,0.5); padding: 8px 20px; border-radius: 4px; font-size: 0.9rem; border-left: 3px solid var(--accent-gold); backdrop-filter: blur(4px); }
+.chat-tag { color: var(--accent-gold); font-weight: bold; margin-right: 10px; }
+
+.bottom-btns { display: flex; gap: 15px; align-items: center; margin-right: 150px; /* Laisse la place au tel */ }
+.bottom-btn { background: rgba(40, 10, 20, 0.8); padding: 8px 15px; border-radius: 4px; font-weight: bold; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); transition: 0.2s; }
+.bottom-btn:hover { background: var(--hi3-blue-dark); color: #fff; }
+.volume-control { display: flex; align-items: center; gap: 10px; background: rgba(40, 10, 20, 0.8); padding: 8px 15px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); }
+#volume-slider { -webkit-appearance: none; width: 80px; height: 4px; background: rgba(255, 255, 255, 0.2); border-radius: 2px; }
+#volume-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--hi3-blue-primary); cursor: pointer; }
+
+/* ====================== LE TÉLÉPHONE (SMARTPHONE UI) ==================== */
+/* Le petit bouton en bas à droite */
+.smartphone-trigger {
+    position: absolute; bottom: 20px; right: 40px;
+    width: 80px; height: 140px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 3px solid var(--phone-green);
+    border-radius: 10px;
+    transform: rotate(15deg);
+    cursor: pointer; z-index: 15;
+    box-shadow: 0 0 15px rgba(127, 216, 52, 0.4);
+    display: flex; justify-content: center; align-items: center;
+    transition: 0.3s; overflow: hidden;
+}
+.smartphone-trigger:hover { transform: rotate(0deg) scale(1.1); box-shadow: 0 0 25px rgba(127, 216, 52, 0.8); }
+.phone-time-mini { color: var(--phone-green); font-weight: bold; font-size: 1.2rem; margin-top: -80px; }
+
+/* Le menu modal vert du téléphone */
+.phone-modal {
+    position: absolute; top: 50%; right: -500px; /* Caché hors de l'écran */
+    transform: translateY(-50%);
+    width: 450px; height: 80vh;
+    background: linear-gradient(135deg, rgba(127, 216, 52, 0.95) 0%, rgba(68, 138, 20, 0.95) 100%);
+    border-radius: 30px; border: 4px solid #fff;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.6);
+    z-index: 20; padding: 20px;
+    transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex; flex-direction: column;
+}
+.phone-modal.open { right: 40px; } /* Apparaît sur l'écran */
+
+.phone-header { border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 10px; margin-bottom: 20px; color: #fff; font-weight: bold; }
+.phone-top-bar { display: flex; justify-content: space-between; font-size: 0.9rem; }
+
+.phone-apps-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    overflow-y: auto; padding: 10px;
+}
+.phone-app { display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: 0.2s; }
+.phone-app:hover { transform: scale(1.1); }
+.app-icon {
+    width: 70px; height: 70px; border-radius: 18px;
+    background: rgba(255,255,255,0.2);
+    display: flex; justify-content: center; align-items: center;
+    font-size: 2rem; box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    border: 2px solid rgba(255,255,255,0.5); margin-bottom: 8px;
+}
+.app-label { color: #fff; font-weight: bold; font-size: 0.9rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+
+
+/* ====================== ÉCRAN 2 : SOUS-MENUS (HI3 STYLE) ==================== */
+.submenu-top-bar {
+    position: absolute; top: 0; left: 0; width: 100%; height: 70px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.8), transparent);
+    display: flex; align-items: center; padding: 0 20px; z-index: 20;
+}
+.back-btn-group { display: flex; align-items: center; cursor: pointer; transition: 0.2s; background: rgba(255, 255, 255, 0.1); padding: 5px 15px 5px 5px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); }
+.back-btn-group:hover { background: rgba(255, 255, 255, 0.2); transform: translateX(-5px); }
+.back-btn-icon { width: 40px; height: 40px; background: var(--accent-gold); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; color: #000; font-weight: bold; }
+.back-btn-icon .home-icon { font-size: 0.8rem; margin-left: -5px; margin-top: -10px;}
+.back-btn-text { margin-left: 15px; font-weight: 900; font-style: italic; letter-spacing: 2px; }
+
+.submenu-title { margin-left: 40px; font-size: 1.8rem; font-style: italic; font-weight: 900; color: #fff; text-shadow: 0 0 10px var(--hi3-blue-primary); letter-spacing: 2px; }
+.submenu-res { margin-left: auto; } 
+
+.submenu-content-area { position: absolute; top: 70px; left: 0; width: 100%; height: calc(100% - 70px); padding: 40px; overflow-y: auto; }
+
+.menu-section { display: none; width: 100%; height: 100%; animation: slideInFade 0.4s ease forwards; }
+.menu-section.active { display: block; }
+@keyframes slideInFade { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.hi3-action-btn { display: inline-block; background: var(--hi3-blue-primary); color: #fff; text-decoration: none; padding: 10px 25px; border-radius: 4px; font-weight: bold; cursor: pointer; border: none; box-shadow: 0 0 10px var(--hi3-blue-glass); transition: 0.2s; margin-top: 15px; }
+.hi3-action-btn:hover { background: var(--hi3-blue-light); box-shadow: 0 0 20px var(--hi3-blue-primary); color: #000; }
+.massive-btn { background: var(--accent-gold); color: #000; border: 2px solid #fff; box-shadow: 0 0 20px rgba(255, 200, 0, 0.5); }
+.massive-btn:hover { background: #fff; color: #000; }
+
+/* 0. Section : Profil (À PROPOS) */
+.captain-profile { max-width: 700px; margin: 0 auto; background: rgba(0,0,0,0.5); border: 1px solid rgba(255, 133, 162, 0.3); padding: 40px; border-radius: 10px; border-left: 5px solid var(--hi3-blue-primary); }
+.profile-header { display: flex; align-items: center; gap: 30px; margin-bottom: 30px; }
+.profile-avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--hi3-blue-primary); object-fit: cover; box-shadow: 0 0 15px var(--hi3-blue-glass); }
+.profile-titles h2 { font-size: 2rem; color: #fff; margin-bottom: 5px; }
+.profile-bio { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 8px; margin-bottom: 30px; }
+.profile-bio p { color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; font-size: 1.05rem; }
+.profile-stats-mini { display: flex; gap: 20px; justify-content: space-between; }
+.stat-mini { flex: 1; background: rgba(0,0,0,0.4); padding: 15px; border-radius: 5px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+.stat-mini span { display: block; color: var(--accent-cyan); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px; }
+
+/* 1. Style des Stages (Projets) */
+.stages-grid { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
+.stage-card { display: flex; background: rgba(40, 20, 35, 0.7); width: 450px; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; overflow: hidden; backdrop-filter: blur(5px); transition: 0.3s; }
+.stage-card:hover { border-color: var(--hi3-blue-light); transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.5), 0 0 15px var(--hi3-blue-glass); }
+.stage-img { width: 120px; background: var(--hi3-blue-primary); display: flex; justify-content: center; align-items: center; font-size: 3rem; border-right: 2px solid #000; }
+.stage-info { padding: 20px; flex: 1; position: relative; }
+.stage-badge { position: absolute; top: -1px; right: 10px; background: var(--accent-gold); color: #000; font-size: 0.7rem; font-weight: bold; padding: 2px 10px; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
+.stage-info h3 { font-size: 1.4rem; margin-bottom: 5px; }
+.hi3-cyan { color: var(--accent-cyan); font-family: monospace; font-size: 0.85rem; margin-bottom: 10px; display: block; }
+.stage-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.4; }
+
+/* 2. Style des Stats (Compétences) */
+.valk-stats-container { max-width: 800px; margin: 0 auto; background: rgba(0,0,0,0.4); border: 1px solid rgba(255, 133, 162, 0.3); padding: 30px; border-radius: 10px; }
+.stat-block { display: flex; align-items: center; gap: 20px; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.stat-icon { width: 60px; height: 60px; background: rgba(255,255,255,0.1); border-radius: 50%; border: 2px solid var(--hi3-blue-light); display: flex; justify-content: center; align-items: center; font-size: 1.8rem; }
+.stat-details { flex: 1; }
+.stat-details h3 { margin-bottom: 8px; }
+.progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-bottom: 8px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--hi3-blue-primary), var(--accent-cyan)); box-shadow: 0 0 10px var(--hi3-blue-light); }
+.stat-details p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* 3. Style Équipement (Expériences) */
+.equip-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.equip-card { width: 300px; background: linear-gradient(180deg, rgba(40,20,35,0.8), rgba(20,10,15,0.9)); border: 1px solid var(--accent-purple); padding: 25px; border-radius: 8px; text-align: center; border-top: 4px solid var(--accent-purple); }
+.equip-stars { color: var(--accent-gold); font-size: 1.2rem; margin-bottom: 10px; letter-spacing: 2px; }
+.equip-card h3 { color: #fff; margin-bottom: 5px; }
+.equip-date { color: var(--accent-purple); font-size: 0.8rem; font-weight: bold; margin-bottom: 15px; }
+.equip-card p { color: #ccc; font-size: 0.9rem; line-height: 1.5; }
+
+/* 4. Style Supply (Formation) */
+.supply-card { max-width: 600px; margin: 0 auto; background: rgba(40, 20, 35, 0.8); border: 1px solid var(--accent-cyan); padding: 30px; border-radius: 10px; text-align: center; position: relative; }
+.supply-header { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--accent-cyan); color: #000; font-weight: bold; padding: 5px 20px; border-radius: 20px; }
+.supply-card h3 { font-size: 1.8rem; margin-top: 15px; margin-bottom: 10px; }
+
+/* 5 & 6. CV et Formulaire */
+.mission-briefing, .transmission-box { max-width: 600px; margin: 0 auto; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.2); padding: 40px; border-radius: 10px; }
+.mission-briefing h2 { color: var(--accent-gold); margin-bottom: 15px; }
+.mission-briefing p { color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; }
+.hi3-form { display: flex; flex-direction: column; gap: 15px; }
+.hi3-form input, .hi3-form textarea { width: 100%; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 15px; border-radius: 5px; font-family: var(--font-ui); font-size: 1rem; }
+.hi3-form input:focus, .hi3-form textarea:focus { outline: none; border-color: var(--hi3-blue-light); box-shadow: 0 0 10px rgba(255, 133, 162, 0.3); }
